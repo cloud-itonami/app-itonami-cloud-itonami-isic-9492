@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-949-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9492",
+  "ontologySha256": "b8238d9a2b44e728a5e1f0686fd14f7703c158128a5470aa64e59fbfb7df28d9",
+  "ontologyMetadataSha256": "a1f0b5b2705fb2e73bccff7fbe28910c719a712ee3604833cd04923f93f64db0",
+  "sdkTreeSha256": "39bf8268ae97cc864f9295b7edd6cedfb083ae01585e83fbccfe732b1886eb16",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a7ce410ba7bd7f9d231c962743a2c7891dd8625c9111901c03dc0ca52b66c55c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "26bc10bef16e70bb3761e834e47761dde313290c951b09a87125ba8f1e0900fb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6f2169119530fe0003abbd0868e35df4670a01cfeb8edf26007d1fce4dff3133"
+    },
+    {
+      "path": "sdk/ontology/actions/fileCampaignFinanceDisclosure.ts",
+      "sha256": "aa26946305e6ee45ad8b8a1e1ea9cb348b3c291637f3c8658601a0e1324b63cc"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeMemberSupporter.ts",
+      "sha256": "b038de1da315686b54782921d15b93ad05ef7152e622db6c07dfd2723a31716f"
+    },
+    {
+      "path": "sdk/ontology/actions/publishPublicPosition.ts",
+      "sha256": "7e47917c6c279258efe73d654a919f6f87bda3ec08448cf66e9ea64d0a238a07"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceAudit.ts",
+      "sha256": "418cff1ebecf8616a276b093f6b961e024d0b20cf93e2fce9b1ffa5172200307"
+    },
+    {
+      "path": "sdk/ontology/actions/registerJurisdictionRegulation.ts",
+      "sha256": "2852c880d8c11a0af5502322c836e22aeb24772141b0dfcf1384768e14e0e392"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCampaignDisclaimer.ts",
+      "sha256": "4f27a798c2373efa95cc5fe00c06138573b286a1cdd402a8a9f12a50ecd9ad5c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "39a5abdb492932d273b293e590dd315c3a7f2a815bffa3c260f98768e5a3d760"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2dcf0932f03b4e2608f7d314b6f2106cb3be5867e5b1a55d4a6f5ba3d4fc5c45"
+    },
+    {
+      "path": "sdk/ontology/objects/CampaignFinanceDisclosure.ts",
+      "sha256": "2387c977413a710f6d92b6a5526a75d3acf1296b68e68f3c55957b6d8f905efa"
+    },
+    {
+      "path": "sdk/ontology/objects/DisclaimerScreening.ts",
+      "sha256": "4aa2a5ce1bbf329d09ce4de8719e9b9d4ef393403a9a2733754c675b379c3938"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceAuditLedger.ts",
+      "sha256": "61e06c9c894d5c4652e3a3248fd0d61cfa6d1e984c73b660abf15f8521b3a012"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionRegulation.ts",
+      "sha256": "37676189d24ddfeae82c6d8386c27332850254c11936b38bcec101ce0383eac4"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberSupporterRecord.ts",
+      "sha256": "a4e49789c33f8c7c0293be180a44c67f8c8da8ff4b5b026843b8bd58adc8e626"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicPositionEndorsement.ts",
+      "sha256": "64affa1ab26f5c28a052d655ecfb16800d532801627eae91f2fefe530f0aa2d5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
