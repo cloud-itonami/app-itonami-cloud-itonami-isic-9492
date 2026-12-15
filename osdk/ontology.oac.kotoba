@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9492
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.politicalorggovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9492")
+  (:iri-base "https://itonami.cloud/ns/political-org-governance#")
+
+  (class :political-org-governance/MemberSupporterRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:political-org-governance/DomainGovernedArtifact])
+    (:primary-key :political-org-governance/entityId)
+    (:required [:political-org-governance/entityId :political-org-governance/displayName :political-org-governance/intakeTimestamp :political-org-governance/consentGranted :political-org-governance/jurisdictionCode :political-org-governance/membershipTier])
+    (:invariant "A MemberSupporterRecord must have consentGranted=true before any data processing or linkage to CampaignFinanceDisclosure.")
+    (:meaning "governor"))
+
+  (class :political-org-governance/CampaignFinanceDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:political-org-governance/DomainGovernedArtifact])
+    (:primary-key :political-org-governance/entityId)
+    (:required [:political-org-governance/entityId :political-org-governance/filingTimestamp :political-org-governance/jurisdictionCode :political-org-governance/totalContributions :political-org-governance/totalExpenditures :political-org-governance/complianceStatus])
+    (:invariant "A CampaignFinanceDisclosure cannot transition to complianceStatus='compliant' unless all linked DisclaimerScreening records have screeningRe")
+    (:meaning "governor"))
+
+  (class :political-org-governance/DisclaimerScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:political-org-governance/DomainGovernedArtifact])
+    (:primary-key :political-org-governance/entityId)
+    (:required [:political-org-governance/entityId :political-org-governance/screeningTimestamp :political-org-governance/disclaimerText :political-org-governance/screeningResult :political-org-governance/violationCount :political-org-governance/requiresRemediation])
+    (:invariant "A PublicPositionEndorsement cannot have isPublished=true unless a GovernanceAuditLedger entry with outcomeStatus='approved' exists for the e")
+    (:meaning "governor"))
+
+  (class :political-org-governance/PublicPositionEndorsement
+    (:extends [:kotoba/Resource])
+    (:implements [:political-org-governance/DomainGovernedArtifact])
+    (:primary-key :political-org-governance/entityId)
+    (:required [:political-org-governance/entityId :political-org-governance/publicationTimestamp :political-org-governance/positionStatement :political-org-governance/endorsementLevel :political-org-governance/isPublished :political-org-governance/reviewerId])
+    (:invariant "A CampaignFinanceDisclosure must be linked to at least one JurisdictionRegulation matching its jurisdictionCode before filing.")
+    (:meaning "governor"))
+
+  (class :political-org-governance/JurisdictionRegulation
+    (:extends [:kotoba/Resource])
+    (:implements [:political-org-governance/DomainGovernedArtifact])
+    (:primary-key :political-org-governance/entityId)
+    (:required [:political-org-governance/entityId :political-org-governance/regulationCode :political-org-governance/jurisdictionCode :political-org-governance/effectiveDate :political-org-governance/isMandatory :political-org-governance/penaltyAmount])
+    (:invariant "GovernanceAuditLedger entries are append-only; no existing entry may be modified or deleted after creation.")
+    (:meaning "governor"))
+
+  (class :political-org-governance/GovernanceAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:political-org-governance/DomainGovernedArtifact])
+    (:primary-key :political-org-governance/entityId)
+    (:required [:political-org-governance/entityId :political-org-governance/eventTimestamp :political-org-governance/actorId :political-org-governance/actionType :political-org-governance/outcomeStatus :political-org-governance/ledgerHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit entry recording governance actions, decisions, and state transitions."))
+
+  (relation :political-org-governance/memberSupporterFiling
+    (:from :political-org-governance/MemberSupporterRecord)
+    (:to :political-org-governance/CampaignFinanceDisclosure)
+    (:foreign-key :political-org-governance/entityId))
+
+  (relation :political-org-governance/disclosureScreening
+    (:from :political-org-governance/CampaignFinanceDisclosure)
+    (:to :political-org-governance/DisclaimerScreening)
+    (:foreign-key :political-org-governance/entityId))
+
+  (relation :political-org-governance/jurisdictionRegulationApplies
+    (:from :political-org-governance/JurisdictionRegulation)
+    (:to :political-org-governance/CampaignFinanceDisclosure)
+    (:foreign-key :political-org-governance/entityId))
+
+  (relation :political-org-governance/endorsementAuditTrail
+    (:from :political-org-governance/PublicPositionEndorsement)
+    (:to :political-org-governance/GovernanceAuditLedger)
+    (:foreign-key :political-org-governance/entityId))
+
+  (relation :political-org-governance/memberSupporterEndorsement
+    (:from :political-org-governance/MemberSupporterRecord)
+    (:to :political-org-governance/PublicPositionEndorsement)
+    (:foreign-key :political-org-governance/entityId))
+
+  (action :political-org-governance/intake-member-supporter
+    (:target :political-org-governance/MemberSupporterRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new member/supporter record with consent verification and jurisdiction assignment."))
+
+  (action :political-org-governance/file-campaign-finance-disclosure
+    (:target :political-org-governance/CampaignFinanceDisclosure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new campaign finance disclosure filing for a given jurisdiction."))
+
+  (action :political-org-governance/screen-campaign-disclaimer
+    (:target :political-org-governance/DisclaimerScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run regulatory screening on a campaign finance disclaimer against applicable jurisdiction rules."))
+
+  (action :political-org-governance/publish-public-position
+    (:target :political-org-governance/PublicPositionEndorsement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a reviewed public position or endorsement after governance approval."))
+
+  (action :political-org-governance/record-governance-audit
+    (:target :political-org-governance/GovernanceAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry to the governance ledger for any state transition."))
+
+  (action :political-org-governance/register-jurisdiction-regulation
+    (:target :political-org-governance/JurisdictionRegulation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new or updated jurisdictional regulation for compliance tracking."))
+
+)
