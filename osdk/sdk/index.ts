@@ -1,23 +1,16 @@
-export {
-  fileCampaignFinanceDisclosure,
-  intakeMemberSupporter,
-  publishPublicPosition,
-  recordGovernanceAudit,
-  registerJurisdictionRegulation,
-  screenCampaignDisclaimer,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CampaignFinanceDisclosure,
-  DisclaimerScreening,
-  GovernanceAuditLedger,
-  JurisdictionRegulation,
-  MemberSupporterRecord,
-  PublicPositionEndorsement,
+  RepositoryAnchor,
+  Isic9492ConceptNode,
+  Isic9492CrosswalkEdge,
+  Isic9492Receipt,
+  Isic9492SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
